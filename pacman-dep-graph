@@ -20,19 +20,19 @@ LANG='en_US.UTF-8'
 echo 'digraph pacman {'
 
 for i in $(pacman -Qq); do
-    i_id=$(echo $i | sed 's/-/_/g')
+    i_id=$(echo $i | sed 's/-\|+\|\./_/g')
     echo "    ${i_id} [label=\"$i\"];"
 done
 
 for i in $(pacman -Qq); do
-    i_id=$(echo $i | sed 's/-/_/g')
+    i_id=$(echo $i | sed 's/-\|+\|\./_/g')
     required_by=$(pacman -Qi $i | grep 'Required By' | grep -v 'None' |
         awk '{$1="";$2="";$3="";print $0}')
     if [ -z "${required_by}" ]; then
         continue
     fi
     for j in ${required_by}; do
-        j_id=$(echo $j | sed 's/-/_/g')
+        j_id=$(echo $j | sed 's/-\|+\|\./_/g')
         echo "    ${j_id} -> ${i_id};"
     done
 done
